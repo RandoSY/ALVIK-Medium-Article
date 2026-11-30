@@ -4,6 +4,12 @@
 
 This repository contains a collection of projects created to explore and extend the capabilities of the **Arduino Alvik** beyond its default examples.
 
+> **New Extension (`exploreAndReport/`):**
+> * 🌐 **[Chrome Wi-Fi Web Dashboard & MicroPython Server](exploreAndReport/webDashboard/)** — replaces the FireBeetle 2 TFT + ESP-NOW receiver with live ToF radar, manual drive, LED tuning, CSV export, and a local `mock_alvik_server.py` simulator
+> * 📄 **[Getting Started & Operator's Guide (6-Page PDF)](exploreAndReport/webDashboard/Alvik_Explore_Report_Operators_Guide.pdf)** — architecture diagrams, safety precautions, LED guide, and printable 13-step verification checklist
+> * 🧪 **[Automated Test Suite (`test_dashboard.py`)](exploreAndReport/webDashboard/test_dashboard.py)** — zero-dependency `unittest` suite (`python exploreAndReport/webDashboard/test_dashboard.py -v`)
+> * ✍️ **[Medium Article & Screenshots](exploreAndReport/mediumArticle/)** — full walkthrough with high-resolution screenshots and a rich-text copy helper
+
 The projects combine **MicroPython**, **Arduino/C++**, ESP-NOW, Edge Impulse, external ESP32 boards, sensors, displays, 3D-printed accessories, Telegram notifications, computer vision, and autonomous navigation.
 
 Experiments include:

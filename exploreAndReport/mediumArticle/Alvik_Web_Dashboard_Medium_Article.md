@@ -147,13 +147,14 @@ If you’ve got an Arduino Alvik sitting on a shelf — or an older microcontrol
 ---
 
 ### Credits & References
+- **GitHub Repository (Complete Code, Tests & PDF Guide):** [github.com/RandoSY/ALVIK-Medium-Article](https://github.com/RandoSY/ALVIK-Medium-Article)
 - **Original Repository & Experiments:** Roni Bandini — *Arduino Alvik Experiments* (MIT License)
 - **Hardware Platform:** Arduino Alvik (`arduino/arduino-alvik-mpy`, Nano ESP32 + STM32 core)
-- **New Extension Package:** `exploreAndReport/webDashboard/` (`alvik_dashboard_server.py`, `index.html`, `styles.css`, `app.js`, `mock_alvik_server.py`, `Alvik_Explore_Report_Operators_Guide.pdf`)
+- **New Extension Package:** `exploreAndReport/webDashboard/` (`alvik_dashboard_server.py`, `index.html`, `styles.css`, `app.js`, `mock_alvik_server.py`, `test_dashboard.py`, `Alvik_Explore_Report_Operators_Guide.pdf`) — run `python exploreAndReport/webDashboard/test_dashboard.py -v` with Python 3 to verify everything locally
 
 ### Suggested Medium Tags & Publishing Checklist
 - **Suggested Medium Tags (pick up to 5):** `Arduino`, `Robotics`, `MicroPython`, `JavaScript`, `Artificial Intelligence`
 - **Before hitting Publish on Medium:**
   1. Drag and drop the 5 PNG files from `exploreAndReport/mediumArticle/images/` directly into the Medium editor at each matching `images/01_...`–`images/05_...` image block above.
   2. Set `01_dashboard_explore_live.png` as your Medium story **Featured Image** so it shines in feeds and previews.
-  3. Add a link to your GitHub fork or repository in the *Credits & References* section if you publish the files online.
+  3. The GitHub repository link ([github.com/RandoSY/ALVIK-Medium-Article](https://github.com/RandoSY/ALVIK-Medium-Article)) is already included in *Credits & References*.

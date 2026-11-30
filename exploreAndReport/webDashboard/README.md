@@ -2,6 +2,9 @@
 
 A self-contained JavaScript dashboard and matching MicroPython HTTP/JSON firmware that replaces the FireBeetle 2 ESP32 + ST7789 TFT receiver (`exploreAndReport.ino` / `icon.h`) and ESP-NOW link with direct Wi-Fi control and telemetry in **Google Chrome**.
 
+- **Printable PDF Guide:** [Alvik_Explore_Report_Operators_Guide.pdf](Alvik_Explore_Report_Operators_Guide.pdf) (architecture, safety, LED guide, 13-step verification checklist, troubleshooting)
+- **Automated Test Suite:** [test_dashboard.py](test_dashboard.py) (standard-library `unittest` suite covering HTTP API, MicroPython firmware, and frontend assets)
+
 All original files in `exploreAndReport/` (`exploreReport.py`, `exploreAndReport.ino`, `icon.h`) remain untouched.
 
 ## Original vs. Web Dashboard
@@ -50,6 +53,21 @@ Using **Arduino Lab for MicroPython** connected to your Alvik over USB-C:
 4. **Open in Chrome**:
    - Connect your computer to `Alvik-Dashboard` (in AP mode) or the same Wi-Fi network (in STA mode) and open `http://192.168.4.1/` (or the printed STA IP).
    - You can still press Alvik's physical **OK** touch button to start Explore mode or **Cancel (X)** for an immediate emergency stop.
+
+---
+
+## Running the Automated Tests
+
+No external Python packages (`pip install`) are required. From the repository root or `exploreAndReport/webDashboard/`, run:
+
+```bash
+python test_dashboard.py -v
+```
+
+This verifies:
+- **`TestMockAlvikServerHTTP`**: Real loopback HTTP/JSON requests (`GET` static assets, `OPTIONS` CORS/Private-Network headers, `/api/telemetry`, `/api/mode`, `/api/drive`, `/api/leds`, `/api/config` clamping, `/api/reset`, `/api/stop`, and error handling).
+- **`TestMicroPythonFirmware`**: Unit tests of `alvik_dashboard_server.py` against stubbed MicroPython modules (`arduino_alvik`, `network`, `ubinascii`, `time.ticks_*`) covering AP Wi-Fi setup, split-packet TCP `Content-Length` reassembly, Explore obstacle turns & reports, manual drive watchdog, touch buttons, and 5-zone distance ordering.
+- **`TestAssetsAndSyntax`**: Presence of all required bundle files, offline classic `<script>` loading in `index.html`, and `node --check app.js` syntax validation (if Node.js is installed).
 
 ---
 
