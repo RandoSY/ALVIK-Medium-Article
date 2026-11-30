@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Desktop simulator for the Arduino Alvik Explore & Report Web Dashboard.
 
+Built on Roni Bandini — Arduino Alvik Experiments (https://github.com/ronibandini/Alvik), MIT License.
+
 Serves the static dashboard files (index.html, styles.css, app.js) and exposes
 the exact same HTTP/JSON API as alvik_dashboard_server.py so the Chrome
 dashboard can be exercised without physical robot hardware.

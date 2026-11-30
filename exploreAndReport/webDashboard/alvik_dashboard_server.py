@@ -1,6 +1,8 @@
 # Arduino Alvik — Explore & Report Web Dashboard Server (MicroPython)
 # Replaces ESP-NOW + TFT with a non-blocking Wi-Fi HTTP/JSON server
 # for direct control and live telemetry in Chrome.
+#
+# Built on Roni Bandini — Arduino Alvik Experiments (https://github.com/ronibandini/Alvik), MIT License.
 
 import gc
 import json

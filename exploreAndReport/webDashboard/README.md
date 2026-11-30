@@ -99,3 +99,15 @@ All `/api/*` endpoints include `Access-Control-Allow-Origin: *` and `Access-Cont
 | `POST` | `/api/reset` | Resets `turns`, `elapsed`, and event log | `{"ok": true}` |
 | `POST` | `/api/stop` | Emergency brake, switches to `idle`, turns LEDs & illuminator off | `{"ok": true}` |
 | `OPTIONS` | `/*` | Preflight CORS / Private Network Access | `204 No Content` |
+
+---
+
+## Attribution & License
+
+This web dashboard extension builds directly on the original **Explore and Report** experiment created by **Roni Bandini** (`@RoniBandini`, Copyright © 2024 Roni Bandini) in **[Arduino Alvik Experiments](https://github.com/ronibandini/Alvik)** under the **MIT License** (see the root [LICENSE](../../LICENSE) file).
+
+Original *Explore and Report* resources by Roni Bandini:
+- **Repository:** https://github.com/ronibandini/Alvik
+- **Medium Article:** [Arduino Alvik: explorar y reportar a pantalla remota](https://bandini.medium.com/explorar-y-reportar-con-arduino-alvik-b48b54f4e73c)
+- **DFRobot Tutorial:** [Remote info display for Arduino Alvik Robot](https://community.dfrobot.com/makelog-314384.html)
+- **Video Demo:** [Exploración con Arduino Alvik — YouTube](https://www.youtube.com/watch?v=IJTo_KIfSOI)

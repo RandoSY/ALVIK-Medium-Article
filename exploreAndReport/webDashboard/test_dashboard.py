@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency automated test suite for the Arduino Alvik Web Dashboard.
 
+Built on Roni Bandini — Arduino Alvik Experiments (https://github.com/ronibandini/Alvik), MIT License.
+
 Run from anywhere with Python 3:
     python exploreAndReport/webDashboard/test_dashboard.py -v
 """

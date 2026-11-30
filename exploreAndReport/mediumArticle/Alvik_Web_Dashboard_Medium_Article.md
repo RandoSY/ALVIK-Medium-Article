@@ -6,9 +6,9 @@
 
 If you own an **Arduino Alvik**, you probably fell in love with the same thing I did: it packs an absurd amount of robotics hardware into a palm-sized footprint. Inside that compact frame sit **two processors** — an **Arduino Nano ESP32 (ESP32-S3)** running your MicroPython or Arduino sketches, paired with an **STM32 Arm Cortex-M4 core** handling low-level motor encoders, a 5-zone Time-of-Flight (VL53L7CX) distance array, a floor RGB color sensor, 3 infrared line sensors, 7 capacitive touch buttons, and dual RGB LEDs.
 
-Better yet, the Arduino Alvik ecosystem has an incredible 3rd-party maker community building open-source experiments on top of it — like **Roni Bandini’s** MIT-licensed *Arduino Alvik Experiments* repository, which collects everything from computer vision with Edge Impulse to wireless self-charging prototypes.
+Better yet, the Arduino Alvik ecosystem has an incredible 3rd-party maker community building open-source experiments on top of it — like **Roni Bandini’s** MIT-licensed [*Arduino Alvik Experiments*](https://github.com/ronibandini/Alvik) repository, which collects everything from computer vision with Edge Impulse to wireless self-charging prototypes.
 
-One of my favorite projects in that collection is **`exploreAndReport/`**: Alvik roams autonomously avoiding obstacles while beaming telemetry every 15 seconds over **ESP-NOW** to a companion **FireBeetle 2 ESP32** wired to a 320×240 TFT screen.
+One of my favorite projects in that collection is **[`exploreAndReport/`](https://bandini.medium.com/explorar-y-reportar-con-arduino-alvik-b48b54f4e73c)**: Alvik roams autonomously avoiding obstacles while beaming telemetry every 15 seconds over **ESP-NOW** to a companion **FireBeetle 2 ESP32** wired to a 320×240 TFT screen.
 
 It’s a clever build — **unless you don’t happen to have a spare FireBeetle 2 and SPI TFT display sitting on your desk**, or you want to steer the robot manually, tune speeds on the fly, and export telemetry logs right from your laptop.
 
@@ -147,10 +147,11 @@ If you’ve got an Arduino Alvik sitting on a shelf — or an older microcontrol
 ---
 
 ### Credits & References
-- **GitHub Repository (Complete Code, Tests & PDF Guide):** [github.com/RandoSY/ALVIK-Medium-Article](https://github.com/RandoSY/ALVIK-Medium-Article)
-- **Original Repository & Experiments:** Roni Bandini — *Arduino Alvik Experiments* (MIT License)
-- **Hardware Platform:** Arduino Alvik (`arduino/arduino-alvik-mpy`, Nano ESP32 + STM32 core)
-- **New Extension Package:** `exploreAndReport/webDashboard/` (`alvik_dashboard_server.py`, `index.html`, `styles.css`, `app.js`, `mock_alvik_server.py`, `test_dashboard.py`, `Alvik_Explore_Report_Operators_Guide.pdf`) — run `python exploreAndReport/webDashboard/test_dashboard.py -v` with Python 3 to verify everything locally
+- **Original Author & Repository:** **Roni Bandini** (`@RoniBandini`, Copyright © 2024 Roni Bandini) — [*Arduino Alvik Experiments*](https://github.com/ronibandini/Alvik) (MIT License)
+- **Original *Explore and Report* Article & Demos by Roni Bandini:** [Medium Walkthrough](https://bandini.medium.com/explorar-y-reportar-con-arduino-alvik-b48b54f4e73c) · [DFRobot Makelog](https://community.dfrobot.com/makelog-314384.html) · [YouTube Demo](https://www.youtube.com/watch?v=IJTo_KIfSOI)
+- **Roni Bandini’s Full Arduino Alvik Series:** [Arduino Alvik Medium Collection](https://bandini.medium.com/list/arduino-alvik-d40b2a80577e)
+- **Official Hardware & MicroPython Library:** [Arduino Alvik Documentation](https://docs.arduino.cc/hardware/alvik/) · [`arduino/arduino-alvik-mpy`](https://github.com/arduino/arduino-alvik-mpy)
+- **This Extension Repository (Complete Code, Tests & PDF Guide):** [github.com/RandoSY/ALVIK-Medium-Article](https://github.com/RandoSY/ALVIK-Medium-Article) (`exploreAndReport/webDashboard/`, `python exploreAndReport/webDashboard/test_dashboard.py -v`)
 
 ### Suggested Medium Tags & Publishing Checklist
 - **Suggested Medium Tags (pick up to 5):** `Arduino`, `Robotics`, `MicroPython`, `JavaScript`, `Artificial Intelligence`

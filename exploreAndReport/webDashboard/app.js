@@ -1,3 +1,6 @@
+/* Arduino Alvik Explore & Report Chrome Dashboard
+ * Built on Roni Bandini — Arduino Alvik Experiments (https://github.com/ronibandini/Alvik), MIT License.
+ */
 (function () {
   "use strict";
 
