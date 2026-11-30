@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copy to Medium — Arduino Alvik Chrome Dashboard Article</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #242424;
+      --muted: #6b6b6b;
+      --border: #e5e7eb;
+      --accent: #1a8917;
+      --accent-dark: #156d12;
+      --toolbar-bg: #0f172a;
+      --toolbar-ink: #f8fafc;
+      --cyan: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    /* Sticky Helper Toolbar (never copied with article) */
+    .helper-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--toolbar-bg);
+      color: var(--toolbar-ink);
+      border-bottom: 2px solid #0891b2;
+      padding: 14px 22px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .toolbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.06s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-copy:active {
+      transform: translateY(1px);
+    }
+
+    .btn-select {
+      appearance: none;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .btn-select:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .copy-status {
+      font-size: 13px;
+      font-weight: 600;
+      color: #34d399;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-status.visible {
+      opacity: 1;
+    }
+
+    .toolbar-steps {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .toolbar-steps strong {
+      color: var(--cyan);
+    }
+
+    .toolbar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Editorial Article Layout */
+    #medium-content {
+      max-width: 720px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    #medium-content h1,
+    #medium-content h2,
+    #medium-content h3 {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #111827;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    #medium-content h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    #medium-content h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 38px 0 12px;
+    }
+
+    #medium-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+    }
+
+    #medium-content p {
+      margin: 0 0 18px;
+    }
+
+    #medium-content .subtitle {
+      font-size: 21px;
+      line-height: 1.48;
+      color: #4b5563;
+      margin-bottom: 22px;
+    }
+
+    #medium-content hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+
+    #medium-content blockquote {
+      margin: 22px 0;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid #111827;
+      color: #374151;
+      font-style: italic;
+    }
+
+    #medium-content ul,
+    #medium-content ol {
+      margin: 0 0 20px;
+      padding-left: 28px;
+    }
+
+    #medium-content li {
+      margin-bottom: 8px;
+    }
+
+    #medium-content code {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.85em;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #111827;
+    }
+
+    .preview-figure {
+      margin: 28px 0;
+      text-align: center;
+    }
+
+    .preview-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .preview-figure figcaption {
+      margin-top: 10px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header class="helper-toolbar" aria-label="Medium Copy Helper">
+    <div class="toolbar-inner">
+      <div class="toolbar-top">
+        <div class="toolbar-actions">
+          <button id="copyMediumBtn" class="btn-copy" type="button">Copy Formatted Article for Medium</button>
+          <button id="selectArticleBtn" class="btn-select" type="button">Copy Text Only (Select Article)</button>
+          <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="toolbar-tags">
+          <span>Medium Tags:</span>
+          <span class="tag-pill">Arduino</span>
+          <span class="tag-pill">Robotics</span>
+          <span class="tag-pill">MicroPython</span>
+          <span class="tag-pill">JavaScript</span>
+          <span class="tag-pill">Artificial Intelligence</span>
+        </div>
+      </div>
+      <div class="toolbar-steps">
+        <strong>1.</strong> Click <strong>Copy Formatted Article for Medium</strong> &rarr;
+        <strong>2.</strong> Click in <code>medium.com/new-story</code> and press <code>Ctrl+V</code> &rarr;
+        <strong>3.</strong> Replace each <code>[DRAG IMAGE ... HERE]</code> marker by dragging the matching PNG from <code>exploreAndReport/mediumArticle/images/</code>.
+      </div>
+    </div>
+  </header>
+
+  <article id="medium-content">
+    <h1>From ESP-NOW &amp; Tiny TFTs to a Chrome Mission-Control Dashboard: Extending Arduino Alvik with Google Gemini 4 Neon (XHigh)</h1>
+
+    <p class="subtitle"><em>How we took an existing 3rd-party Arduino Alvik community experiment, kept the original code intact, and turned it into a live Wi-Fi Chrome dashboard, simulator, and 6-page Operator’s Guide — in a single collaborative session.</em></p>
+
+    <hr>
+
+    <p>If you own an <strong>Arduino Alvik</strong>, you probably fell in love with the same thing I did: it packs an absurd amount of robotics hardware into a palm-sized footprint. Inside that compact frame sit <strong>two processors</strong> — an <strong>Arduino Nano ESP32 (ESP32-S3)</strong> running your MicroPython or Arduino sketches, paired with an <strong>STM32 Arm Cortex-M4 core</strong> handling low-level motor encoders, a 5-zone Time-of-Flight (VL53L7CX) distance array, a floor RGB color sensor, 3 infrared line sensors, 7 capacitive touch buttons, and dual RGB LEDs.</p>
+
+    <p>Better yet, the Arduino Alvik ecosystem has an incredible 3rd-party maker community building open-source experiments on top of it — like <strong>Roni Bandini’s</strong> MIT-licensed <em>Arduino Alvik Experiments</em> repository, which collects everything from computer vision with Edge Impulse to wireless self-charging prototypes.</p>
+
+    <p>One of my favorite projects in that collection is <strong><code>exploreAndReport/</code></strong>: Alvik roams autonomously avoiding obstacles while beaming telemetry every 15 seconds over <strong>ESP-NOW</strong> to a companion <strong>FireBeetle 2 ESP32</strong> wired to a 320×240 TFT screen.</p>
+
+    <p>It’s a clever build — <strong>unless you don’t happen to have a spare FireBeetle 2 and SPI TFT display sitting on your desk</strong>, or you want to steer the robot manually, tune speeds on the fly, and export telemetry logs right from your laptop.</p>
+
+    <p>So I asked <strong>Google Gemini 4 Neon (XHigh)</strong> a simple question:</p>
+
+    <blockquote>
+      <p><em>"Can you generate a JavaScript dashboard to replace the ESP32 Arduino code and control/communicate with the robot that way for Chrome?"</em></p>
+    </blockquote>
+
+    <p>What happened next showed just how fast, reliable, and genuinely fun AI-assisted robotics development has become when you build thoughtfully on top of existing open-source hardware and community code.</p>
+
+    <hr>
+
+    <h2>Step 1: Inspecting Before Replacing (And Catching Subtle Bugs Early)</h2>
+
+    <p>Instead of blindly generating boilerplate, Gemini started by reading the entire repository — every MicroPython file, Arduino sketch, and README — mapping out every <code>ArduinoAlvik</code> API call used across the codebase (<code>get_distance()</code>, <code>get_color_label()</code>, <code>get_line_sensors()</code>, <code>get_battery_charge()</code>, <code>set_wheels_speed()</code>, <code>rotate()</code>, <code>set_illuminator()</code>, and touch buttons).</p>
+
+    <p>Even before writing a line of new code, that inspection uncovered several subtle real-world gotchas hiding in the original <code>exploreAndReport/</code> files:</p>
+
+    <ol>
+      <li><strong>A broken MAC placeholder literal:</strong> <code>exploreReport.py</code> had <code>peer = b'\x00\x00\x0\x00\x00\x00'</code> (missing a digit in <code>\x0</code>), plus <code>espnow.add_peer()</code> was called before activating <code>network.WLAN(network.STA_IF)</code>.</li>
+      <li><strong>Blocking callback risk on the ESP32 receiver:</strong> <code>exploreAndReport.ino</code> copied all 512 bytes of the struct regardless of packet length and ran SPI TFT drawing + <code>delay(500)</code> directly inside the ESP-NOW <code>OnDataRecv</code> interrupt callback.</li>
+      <li><strong>Swapped RGB LED channels &amp; missing cancel check:</strong> <code>'green'</code> was sending <code>(1, 1, 0)</code> (yellow), <code>'blue'</code> was sending <code>(0, 1, 1)</code> (cyan), and the main loop used <code>while True:</code> instead of checking Alvik’s physical <code>Cancel (X)</code> button.</li>
+      <li><strong>Left-to-right distance unpacking:</strong> <code>get_distance()</code> returns five ToF zones; unpacking them cleanly as <code>(left, center_left, center, center_right, right)</code> makes a 5-beam visual radar trivial to build.</li>
+    </ol>
+
+    <p>Just as importantly, we made an explicit architectural choice to <strong>leave all original files in <code>exploreAndReport/</code> completely untouched</strong> and place the new browser-powered stack in its own clean subfolder: <code>exploreAndReport/webDashboard/</code>.</p>
+
+    <hr>
+
+    <h2>Step 2: Choosing the Right Transport for Chrome</h2>
+
+    <p>Here’s the catch with replacing an ESP32 receiver with a web browser: <strong>Google Chrome cannot speak raw ESP-NOW packets.</strong></p>
+
+    <p>Gemini walked through the practical alternatives for talking directly to Alvik’s Nano ESP32:</p>
+
+    <ul>
+      <li><strong>Wi-Fi (HTTP / JSON server on Alvik):</strong> Wireless, zero cables, works directly in Chrome on desktop or phone, and supports either joining your router (<strong>STA mode</strong>) or broadcasting Alvik’s own Wi-Fi hotspot (<strong>AP mode</strong>).</li>
+      <li><strong>Web Bluetooth (BLE):</strong> Wireless with no Wi-Fi config, but requires a custom GATT service and HTTPS/localhost secure context restrictions.</li>
+      <li><strong>Web Serial (USB-C):</strong> Great on the bench, unusable once Alvik is roaming across the floor.</li>
+    </ul>
+
+    <p><strong>Wi-Fi HTTP/JSON</strong> was the clear winner. By serving <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code> directly from Alvik’s flash filesystem over port 80 — with zero external CDNs or npm build steps — you can literally walk into a classroom, lab, or living room with <strong>no internet connection</strong>, connect your laptop or phone to the <code>Alvik-Dashboard</code> Wi-Fi hotspot, open <code>http://192.168.4.1/</code> in Chrome, and start driving.</p>
+
+    <hr>
+
+    <h2>Step 3: Touring the Chrome Mission-Control Dashboard</h2>
+
+    <p>Once the backend (<code>alvik_dashboard_server.py</code>) and zero-dependency frontend (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>) came together, the difference compared to a tiny static TFT readout was night and day.</p>
+
+    <figure class="preview-figure" data-index="1" data-filename="01_dashboard_explore_live.png">
+      <img src="images/01_dashboard_explore_live.png" alt="Full Chrome Mission-Control Dashboard running Explore mode">
+      <figcaption>The full Chrome dashboard running autonomous Explore mode at a 200 ms poll rate: live KPI strip, 5-zone ToF radar, tactile controls, LED &amp; speed tuning, rolling telemetry chart, and timestamped Event Log.</figcaption>
+    </figure>
+
+    <h3>1. The Original TFT Telemetry — Elevated</h3>
+    <p>At the top of the screen, four high-contrast KPI cards replace everything the old 320×240 screen showed — and add live visual context:</p>
+    <ul>
+      <li><strong>Battery %</strong> with color-coded progress bar (green ≥ 50%, amber 25–49%, red &lt; 25%).</li>
+      <li><strong>Floor Color</strong> with a live CSS color swatch mapped from Alvik’s <code>get_color_label()</code> output (<code>WHITE</code>, <code>LIGHT GREY</code>, <code>ORANGE</code>, <code>BLUE</code>, <code>GREEN</code>, etc.).</li>
+      <li><strong>Elapsed Time</strong> (<code>MM:SS</code> plus tenth-second precision).</li>
+      <li><strong>Turns &amp; State</strong> showing total avoidance/manual rotations alongside live <code>EXPLORE</code> / <code>MANUAL</code> / <code>IDLE</code> and motion pills.</li>
+    </ul>
+
+    <h3>2. Live 5-Zone Obstacle Radar, Manual D-Pad &amp; Per-Side RGB Controls</h3>
+    <p>Instead of guessing what Alvik sees from a single printed distance number, the center grid renders a live <strong>SVG 5-zone Time-of-Flight radar</strong> (<code>L -50°</code>, <code>CL -25°</code>, <code>C 0°</code>, <code>CR +25°</code>, <code>R +50°</code>) alongside all three <strong>IR line-sensor bars</strong>:</p>
+
+    <figure class="preview-figure" data-index="2" data-filename="02_radar_and_controls_closeup.png">
+      <img src="images/02_radar_and_controls_closeup.png" alt="Close-up of the 5-Zone ToF Radar, Manual D-Pad, and Dual LED Controls">
+      <figcaption>Close-up in Manual mode: critical red ToF wedges crossing the dashed amber Safe Distance ring, 3-channel IR reflectance bars, tactile D-pad + precision rotation buttons, and independent Cyan/Magenta RGB LED swatches with the bottom Illuminator toggled on.</figcaption>
+    </figure>
+
+    <ul>
+      <li><strong>Color-coded safety zones:</strong> Wedges automatically shift from <strong>green</strong> (<code>&gt; 1.6× safe_distance</code>) to <strong>amber</strong> (<code>≤ 1.6× safe_distance</code>) to <strong>red</strong> (<code>≤ safe_distance</code>), with a dashed amber arc showing the live <code>safe_distance</code> threshold.</li>
+      <li><strong>Tactile + Keyboard Drive:</strong> Hold the pointer-friendly on-screen D-pad or press <strong><code>W/A/S/D</code> / Arrow keys</strong> to drive manually, tap <strong><code>-90°</code> / <code>-45°</code> / <code>+45°</code> / <code>+90°</code></strong> for one-shot precision turns, or press <strong><code>E</code></strong> to toggle Explore mode.</li>
+      <li><strong>Built-in Safety Watchdog &amp; Dual E-Stop:</strong> While holding a drive key, Chrome refreshes a <code>duration_ms: 900</code> keep-alive every <code>250 ms</code>. If Wi-Fi drops, a key sticks, or you switch browser tabs (<code>window.blur</code>), Alvik automatically brakes within <code>900–1200 ms</code>. Pressing <strong><code>Space</code></strong>, <strong><code>Esc</code></strong>, the red <strong><code>STOP</code></strong> button, or Alvik’s physical <strong><code>Cancel (X)</code></strong> touch button brakes motors and shuts off LEDs immediately.</li>
+      <li><strong>Live Tuning Without Reflashing:</strong> Drag sliders for <strong>Safe Distance</strong> (<code>5–80 cm</code>), <strong>Explore Speed</strong> (<code>10–70 RPM</code>), <strong>Manual Speed</strong> (<code>10–80 RPM</code>), <strong>Report Interval</strong> (<code>2–120 s</code>), and browser <strong>Poll Rate</strong> (<code>200 / 400 / 1000 ms</code>) — changes take effect immediately on the robot.</li>
+    </ul>
+
+    <h3>3. Rolling Telemetry Chart &amp; One-Click CSV Export</h3>
+    <p>At the bottom of the dashboard, a hi-DPI HTML5 <code>&lt;canvas&gt;</code> chart plots the last <strong>60 samples</strong> of Center ToF distance (cyan), the dashed amber Safe Limit, and Battery % (green) side-by-side with the <strong>Event &amp; Report Log</strong>:</p>
+
+    <figure class="preview-figure" data-index="3" data-filename="03_chart_and_event_log.png">
+      <img src="images/03_chart_and_event_log.png" alt="Live Telemetry Chart and Event &amp; Report Log with CSV Export">
+      <figcaption>Seeing every autonomous Explore avoidance bounce off the dashed Safe Limit line alongside timestamped obstacle turns and periodic Report: events — ready to download with one click on Export CSV.</figcaption>
+    </figure>
+
+    <p>You can clearly see the sawtooth rhythm of Explore mode in real time: Alvik glides forward until Center ToF hits the dashed amber line, logs <code>"Obstacle at 21.0 cm -&gt; turn -90 deg"</code>, swings clear, and emits periodic <code>"Report: 84%, GREEN, 10.1s, 4 turns"</code> events — all exportable to <code>alvik-telemetry-&lt;timestamp&gt;.csv</code>.</p>
+
+    <h3>4. Floor Testing from Your Phone Too</h3>
+    <p>Because the CSS grid collapses cleanly below <code>1120 px</code> and <code>760 px</code>, the exact same dashboard works on a phone in Chrome while you walk behind Alvik on the floor:</p>
+
+    <figure class="preview-figure" data-index="4" data-filename="04_mobile_responsive_view.png">
+      <img src="images/04_mobile_responsive_view.png" alt="Responsive Mobile Chrome Layout">
+      <figcaption>Responsive mobile layout in Chrome (412×880 viewport): status pill, emergency STOP, 2×2 KPI strip, and the live 5-zone ToF radar stay front and center.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>Why It Works Reliably (Not Just in a Pretty Demo)</h2>
+
+    <p>A dashboard only feels "easy" when the engineering underneath handles real hardware edge cases gracefully:</p>
+
+    <ul>
+      <li><strong>Non-blocking <code>select.poll()</code> MicroPython loop:</strong> <code>alvik_dashboard_server.py</code> interleaves socket polling (20 ms ticks, handling parallel HTML/CSS/JS fetches cleanly) with robot sensor sampling, non-blocking timed Explore turns, manual watchdog checks, physical <code>OK</code>/<code>Cancel</code> button edge detection, and periodic <code>gc.collect()</code>.</li>
+      <li><strong>Split-packet HTTP body reader:</strong> Browser <code>POST</code> headers and JSON payloads often arrive across multiple TCP <code>recv()</code> chunks. The MicroPython handler parses <code>Content-Length</code> and loops until the entire JSON body arrives instead of failing intermittently.</li>
+      <li><strong>CORS &amp; Chrome Private Network Access headers:</strong> Serving <code>Access-Control-Allow-Origin: *</code> and <code>Access-Control-Allow-Private-Network: true</code> means you don’t even have to upload the HTML/JS files to Alvik if you don’t want to — you can open <code>index.html</code> locally via <code>file://</code> in Chrome and connect straight to <code>http://192.168.4.1</code>.</li>
+      <li><strong>Non-overlapping <code>AbortController</code> polling:</strong> Each telemetry poll waits for the previous request to finish (with a <code>2500 ms</code> timeout) before scheduling the next timer, preventing slow Wi-Fi packets from queuing up and stalling Chrome or flooding the ESP32.</li>
+      <li><strong>Hardware-free testing before you touch the robot:</strong> The dashboard ships with both an in-browser <strong>Demo Mode</strong> button (100% offline simulation inside Chrome) and a desktop <strong><code>mock_alvik_server.py</code></strong> script that implements the full HTTP/JSON API on <code>127.0.0.1:8080</code>. We even verified every endpoint end-to-end and unit-tested <code>alvik_dashboard_server.py</code> against stubbed <code>arduino_alvik</code> and <code>network</code> modules before wrapping up.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Bonus: Turning It Into a Field-Ready Operator’s Guide</h2>
+
+    <p>Code is only half of a great robotics project — especially when you’re taking a robot off the workbench and onto the floor for initial testing.</p>
+
+    <p>So as a final step, I asked for a printable getting-started guide to support initial testing. Using Python and ReportLab, we generated <strong><code>Alvik_Explore_Report_Operators_Guide.pdf</code></strong> — a 6-page vector PDF featuring:</p>
+
+    <ul>
+      <li>Architecture diagrams &amp; file upload guide (explicitly flagging <code>mock_alvik_server.py</code> as PC-only)</li>
+      <li>Flat-floor ToF safety warnings, watchdog timing, and dual Emergency Stop checks</li>
+      <li>AP Hotspot vs. STA Wi-Fi instructions and <code>main.py</code> auto-start snippet</li>
+      <li>5-zone ToF radar legend and onboard RGB LED color/blink state table</li>
+      <li>A printable <strong>13-step phased bench-to-floor verification checklist (<code>A1–D3</code>)</strong> with sign-off fields</li>
+      <li>A troubleshooting matrix and REST API <code>curl</code> cheat sheet</li>
+    </ul>
+
+    <figure class="preview-figure" data-index="5" data-filename="05_operators_guide_preview.png">
+      <img src="images/05_operators_guide_preview.png" alt="Preview of the 6-Page Printable Operator's Guide PDF">
+      <figcaption>Pages 1 and 5 of Alvik_Explore_Report_Operators_Guide.pdf: vector system architecture on the left and a printable 13-step bench-and-floor verification checklist on the right.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>Try It Yourself in 3 Minutes</h2>
+
+    <p>Whether you already have an Arduino Alvik on your desk or just want to try the dashboard right now:</p>
+
+    <ol>
+      <li><strong>Instant browser preview (no hardware needed):</strong> Open <code>exploreAndReport/webDashboard/index.html</code> in Google Chrome and click <strong>Demo Mode</strong>.</li>
+      <li><strong>Test the full HTTP stack locally:</strong> Run <code>python mock_alvik_server.py</code> inside <code>exploreAndReport/webDashboard/</code> and open <code>http://127.0.0.1:8080/</code> in Chrome.</li>
+      <li><strong>Deploy to your Arduino Alvik:</strong>
+        <ul>
+          <li>Upload <code>alvik_dashboard_server.py</code> (plus <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code> for standalone offline hosting) to <code>/</code> using <strong>Arduino Lab for MicroPython</strong>.</li>
+          <li>Leave <code>WIFI_SSID = ""</code> to use Alvik’s built-in hotspot (<code>Alvik-Dashboard</code> / password <code>alvik1234</code>) at <code>http://192.168.4.1/</code>, or fill in your Wi-Fi credentials at lines 20–21.</li>
+          <li>Run <code>alvik_dashboard_server.run()</code> (or add it to <code>main.py</code> for automatic startup on boot), connect in Chrome, and follow the checklist in <code>Alvik_Explore_Report_Operators_Guide.pdf</code>.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <hr>
+
+    <h2>Final Thoughts</h2>
+
+    <p>What makes this workflow so exciting isn’t that AI wrote code from a blank slate — it’s how effortlessly <strong>Google Gemini 4 Neon (XHigh)</strong> built <strong>on top of what makers already shared</strong>:</p>
+
+    <ul>
+      <li>Respecting the original MIT-licensed Arduino Alvik codebase and keeping <code>exploreReport.py</code> intact</li>
+      <li>Catching subtle hardware and firmware pitfalls before a wheel ever spun</li>
+      <li>Designing around real browser constraints (ESP-NOW → Wi-Fi HTTP/JSON, CORS, Private Network Access, non-overlapping polling)</li>
+      <li>Delivering automated verification, two hardware-free simulators, and field-ready PDF documentation alongside the code</li>
+    </ul>
+
+    <p>If you’ve got an Arduino Alvik sitting on a shelf — or an older microcontroller project wired to a tiny screen you wish you could control from Chrome — give this pattern a try. Standing on the shoulders of open-source makers just got a massive upgrade.</p>
+
+    <hr>
+
+    <h3>Credits &amp; References</h3>
+    <ul>
+      <li><strong>Original Repository &amp; Experiments:</strong> Roni Bandini — <em>Arduino Alvik Experiments</em> (MIT License)</li>
+      <li><strong>Hardware Platform:</strong> Arduino Alvik (<code>arduino/arduino-alvik-mpy</code>, Nano ESP32 + STM32 core)</li>
+      <li><strong>New Extension Package:</strong> <code>exploreAndReport/webDashboard/</code> (<code>alvik_dashboard_server.py</code>, <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>mock_alvik_server.py</code>, <code>Alvik_Explore_Report_Operators_Guide.pdf</code>)</li>
+    </ul>
+  </article>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var copyBtn = document.getElementById("copyMediumBtn");
+      var selectBtn = document.getElementById("selectArticleBtn");
+      var statusEl = document.getElementById("copyStatus");
+      var articleEl = document.getElementById("medium-content");
+      var statusTimer = null;
+
+      function showStatus(msg) {
+        statusEl.textContent = msg;
+        statusEl.classList.add("visible");
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () {
+          statusEl.classList.remove("visible");
+        }, 5000);
+      }
+
+      function buildMediumClone() {
+        var clone = articleEl.cloneNode(true);
+        var figures = clone.querySelectorAll("figure.preview-figure");
+        for (var i = 0; i < figures.length; i++) {
+          var fig = figures[i];
+          var idx = fig.getAttribute("data-index") || String(i + 1);
+          var fname = fig.getAttribute("data-filename") || "image.png";
+          var capEl = fig.querySelector("figcaption");
+          var caption = capEl ? capEl.textContent.trim() : "";
+
+          var marker = document.createElement("p");
+          var strong = document.createElement("strong");
+          strong.textContent = "[DRAG IMAGE " + idx + " HERE: " + fname + "]";
+          marker.appendChild(strong);
+
+          if (caption) {
+            marker.appendChild(document.createTextNode(" "));
+            var em = document.createElement("em");
+            em.textContent = "Caption: " + caption;
+            marker.appendChild(em);
+          }
+          fig.parentNode.replaceChild(marker, fig);
+        }
+        return clone;
+      }
+
+      function fallbackCopyHtml(htmlStr) {
+        var temp = document.createElement("div");
+        temp.setAttribute("contenteditable", "true");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        temp.style.top = "0";
+        temp.innerHTML = htmlStr;
+        document.body.appendChild(temp);
+
+        var range = document.createRange();
+        range.selectNodeContents(temp);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        sel.removeAllRanges();
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var clone = buildMediumClone();
+        var htmlStr = clone.innerHTML;
+        var plainStr = clone.innerText || clone.textContent || "";
+
+        if (navigator.clipboard && window.ClipboardItem) {
+          var item = new ClipboardItem({
+            "text/html": new Blob([htmlStr], { type: "text/html" }),
+            "text/plain": new Blob([plainStr], { type: "text/plain" })
+          });
+          navigator.clipboard.write([item]).then(function () {
+            showStatus("Copied! Now press Ctrl+V in Medium.");
+          }).catch(function () {
+            if (fallbackCopyHtml(htmlStr)) {
+              showStatus("Copied! Now press Ctrl+V in Medium.");
+            } else {
+              showStatus("Clipboard blocked — click 'Copy Text Only (Select Article)' and press Ctrl+C.");
+            }
+          });
+        } else if (fallbackCopyHtml(htmlStr)) {
+          showStatus("Copied! Now press Ctrl+V in Medium.");
+        } else {
+          showStatus("Clipboard blocked — click 'Copy Text Only (Select Article)' and press Ctrl+C.");
+        }
+      });
+
+      selectBtn.addEventListener("click", function () {
+        var range = document.createRange();
+        range.selectNodeContents(articleEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        showStatus(ok ? "Selected & copied! Now press Ctrl+V in Medium." : "Article selected — press Ctrl+C to copy.");
+      });
+    })();
+  </script>
+</body>
+</html>
